@@ -9,6 +9,7 @@ from homeassistant.config_entries import ConfigEntry
 from homeassistant.const import CONF_LATITUDE, CONF_LONGITUDE
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers.update_coordinator import DataUpdateCoordinator, UpdateFailed
+from homeassistant.util import dt as dt_util
 
 from .api import BcFireBanApiClient, BcFireBanApiError, esri_date, parse_categories
 from .const import (
@@ -122,4 +123,5 @@ class BcFireBansCoordinator(DataUpdateCoordinator[dict[str, Any]]):
             "fire_zone": fire_zone,
             "fire_centre_bans_url": FIRE_CENTRE_BAN_PAGES.get(fire_centre or ""),
             "active_count": active + len(other_restrictions),
+            "last_poll": dt_util.utcnow(),
         }

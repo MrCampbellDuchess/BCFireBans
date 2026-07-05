@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from datetime import datetime
 from typing import Any
 
 from homeassistant.components.sensor import SensorDeviceClass, SensorEntity
@@ -42,6 +43,7 @@ async def async_setup_entry(
         for category in (1, 2, 3)
     ]
     sensors.append(BcFireBanSummarySensor(coordinator, entry))
+    sensors.append(BcFireBanLastUpdatedSensor(coordinator, entry))
     async_add_entities(sensors)
 
 
@@ -112,6 +114,7 @@ class BcFireBanCategorySensor(BcFireBansBaseEntity, SensorEntity):
             "fire_centre_bans_url": data.get("fire_centre_bans_url"),
             "province_wide_info_url": FIRE_BANS_OVERVIEW_URL,
             "interactive_map_url": WILDFIRE_MAP_URL,
+            "last_updated": data.get("last_poll"),
         }
 
 
@@ -154,4 +157,23 @@ class BcFireBanSummarySensor(BcFireBansBaseEntity, SensorEntity):
             "fire_centre_bans_url": data.get("fire_centre_bans_url"),
             "province_wide_info_url": FIRE_BANS_OVERVIEW_URL,
             "interactive_map_url": WILDFIRE_MAP_URL,
+            "last_updated": data.get("last_poll"),
         }
+
+
+class BcFireBanLastUpdatedSensor(BcFireBansBaseEntity, SensorEntity):
+    """Timestamp of the most recent successful pull from the BC services."""
+
+    _attr_device_class = SensorDeviceClass.TIMESTAMP
+    _attr_icon = "mdi:update"
+
+    def __init__(
+        self, coordinator: BcFireBansCoordinator, entry: ConfigEntry
+    ) -> None:
+        super().__init__(coordinator, entry)
+        self._attr_unique_id = f"{entry.entry_id}_last_updated"
+        self._attr_name = "Last updated"
+
+    @property
+    def native_value(self) -> datetime | None:
+        return self.coordinator.data.get("last_poll")

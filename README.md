@@ -7,13 +7,14 @@ needed.
 
 ## What you get
 
-Each configured location shows up as a device with four sensors:
+Each configured location shows up as a device with five sensors:
 
 - **Category 1 fire ban** – campfires (up to 0.5 m x 0.5 m)
 - **Category 2 fire ban** – larger open fires, fireworks, burn barrels, etc.
 - **Category 3 fire ban** – large-scale/industrial burning
 - **Active bans and restrictions** – a count, with area restrictions and
   equipment prohibitions listed in the attributes
+- **Last updated** – when data was last pulled from the BC services
 
 Category sensors report `prohibited` or `allowed`. Every sensor carries
 click-through links in its attributes:
