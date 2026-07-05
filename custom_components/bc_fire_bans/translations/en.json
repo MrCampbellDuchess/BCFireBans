@@ -1,0 +1,41 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "BC Fire Bans",
+        "description": "How would you like to specify the location to monitor?",
+        "menu_options": {
+          "fire_centre": "Fire centre (region)",
+          "city": "City or place name",
+          "coordinates": "GPS coordinates"
+        }
+      },
+      "fire_centre": {
+        "title": "Select fire centre",
+        "data": {
+          "fire_centre": "BC Wildfire Service fire centre"
+        }
+      },
+      "city": {
+        "title": "Enter a city or place name",
+        "description": "The location is looked up with the BC Geocoder (British Columbia only).",
+        "data": {
+          "city": "City / place name"
+        }
+      },
+      "coordinates": {
+        "title": "Enter GPS coordinates",
+        "data": {
+          "location": "Location"
+        }
+      }
+    },
+    "error": {
+      "city_not_found": "No match found for that place name in British Columbia.",
+      "cannot_connect": "Could not connect to the BC data services. Try again later."
+    },
+    "abort": {
+      "already_configured": "This location is already configured."
+    }
+  }
+}
